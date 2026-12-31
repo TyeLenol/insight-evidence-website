@@ -26,6 +26,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; background: var(--navy); }
 /* Keeps a link the keyboard lands on clear of the menu bar. Full-screen stories still start at the very top. */
+[data-menu-open] { overflow: hidden; }
 .js { scroll-padding-top: 90px; }
 .js .pinned { scroll-margin-top: -90px; }
 body, h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }

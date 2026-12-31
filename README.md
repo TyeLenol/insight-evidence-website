@@ -27,7 +27,8 @@ The first time you run the tests, install the browser with `pnpm exec playwright
 | The words in a section | `src/components/home/` |
 | Colours, fonts and button styles | `src/styles/global.css` |
 | How an animation is drawn | `src/scripts/` |
-| How the menu bar picks its colours | `src/scripts/bar.ts` |
+| How the menu words pick their colours | `src/scripts/bar.ts` |
+| The full-screen menu | `src/components/Menu.astro` |
 
 ## Change the animations
 

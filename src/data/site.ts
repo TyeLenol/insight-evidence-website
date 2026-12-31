@@ -22,11 +22,11 @@ export const LINKS = {
 } as const;
 
 export const MAIN_MENU = [
-  { label: 'Solutions', href: LINKS.solutions },
-  { label: 'Sample brief', href: LINKS.sampleBrief },
-  { label: 'Insights', href: LINKS.insights },
-  { label: 'About', href: LINKS.about },
-];
+  { label: 'Solutions', href: LINKS.solutions, about: 'How we help you decide before you spend.' },
+  { label: 'Sample brief', href: LINKS.sampleBrief, about: 'See what you get, on one page.' },
+  { label: 'Insights', href: LINKS.insights, about: 'Notes on healthcare markets in Africa.' },
+  { label: 'About', href: LINKS.about, about: 'The people in medicine, data and law behind the work.' },
+] as const;
 
 export const FOOTER_MENU = [
   {
