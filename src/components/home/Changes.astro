@@ -1,0 +1,37 @@
+---
+import { LINKS } from '../../data/site';
+const changes = [
+  { title: 'Find the weak point before you spend.', text: 'See what could stop the plan while it is still cheap to change.' },
+  { title: 'Explain your choice to anyone.', text: 'Every claim has a source, so a board, a partner or a regulator can check it.' },
+  { title: 'Know when to stop.', text: 'Sometimes the honest answer is to wait or walk away. We will say so.' },
+];
+---
+
+<section class="changes on-white" id="what-changes">
+  <h2 class="small-heading">What changes when you have the evidence</h2>
+  <ul>
+    {changes.map((c) => (
+      <li>
+        <h3>{c.title}</h3>
+        <p>{c.text}</p>
+      </li>
+    ))}
+  </ul>
+  <a class="text-link tall" href={LINKS.whoWeServe}>See who we work with</a>
+</section>
+
+<style>
+  .changes { padding: 88px var(--edge); background: var(--white); }
+  h2 { margin-bottom: 28px; color: var(--muted); }
+  li { display: flex; flex-direction: column; gap: 12px; padding: 28px 0; border-top: 1px solid #c9d3e8; }
+  h3 { font-size: 38px; }
+  p { color: var(--muted); }
+  .text-link { margin-top: 8px; text-decoration-color: currentColor; }
+  @media (min-width: 821px) {
+    .changes { padding-block: 130px; }
+    h2 { margin-bottom: 44px; }
+    li { flex-direction: row; align-items: baseline; gap: 64px; padding: 40px 0; }
+    h3 { flex: 1.9 1 0; font-size: clamp(48px, 5.5vw, 92px); }
+    p { flex: 1 1 0; }
+  }
+</style>

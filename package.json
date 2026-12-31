@@ -1,0 +1,30 @@
+{
+  "name": "insight-evidence-website",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/funnel-display": "^6.0.1",
+    "@fontsource-variable/funnel-sans": "^6.0.1",
+    "@astrojs/sitemap": "^3.7.8",
+    "animejs": "^5.1.0",
+    "astro": "^7.5.5"
+  },
+  "devDependencies": {
+    "@animatorkit/editor": "^1.2.0",
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "1.63.0",
+    "typescript": "^6.0.3"
+  }
+}
