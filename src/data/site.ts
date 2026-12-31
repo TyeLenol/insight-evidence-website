@@ -18,15 +18,16 @@ export const LINKS = {
   partner: `${CURRENT_SITE}/partner`,
   contact: `${CURRENT_SITE}/contact`,
   privacy: `${CURRENT_SITE}/privacy`,
-  sampleBrief: '/#sample-brief',
 } as const;
 
 export const MAIN_MENU = [
-  { label: 'Solutions', href: LINKS.solutions },
-  { label: 'Sample brief', href: LINKS.sampleBrief },
-  { label: 'Insights', href: LINKS.insights },
-  { label: 'About', href: LINKS.about },
-];
+  { label: 'Solutions', href: LINKS.solutions, about: 'How we help you decide before you spend.' },
+  { label: 'Who we serve', href: LINKS.whoWeServe, about: 'Healthcare companies and funders.' },
+  { label: 'Why now', href: LINKS.whyNow, about: 'Why Africa needs its own evidence.' },
+  { label: 'About', href: LINKS.about, about: 'The people behind the work.' },
+  { label: 'Partner with us', href: LINKS.partner, about: 'Bring your research or your expertise.' },
+  { label: 'Insights', href: LINKS.insights, about: 'Notes on healthcare markets in Africa.' },
+] as const;
 
 export const FOOTER_MENU = [
   {

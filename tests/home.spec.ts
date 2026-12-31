@@ -34,6 +34,42 @@ test('the budget story plays to the green answer as you scroll', async ({ page }
   await answer.getByRole('link', { name: 'Start a conversation' }).click({ trial: true });
 });
 
+test('the menu stays on screen and readable all the way down and back up', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('banner')).toHaveCount(1);
+  const bad = await page.evaluate(async () => {
+    const header = document.querySelector<HTMLElement>('[data-header]')!;
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('main > section, body > footer'));
+    const light = (c: string) => {
+      const [r, g, b] = c.match(/[\d.]+/g)!.slice(0, 3).map((v) => { const x = +v / 255; return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; });
+      return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+    };
+    const frame = () => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));
+    const end = document.documentElement.scrollHeight - innerHeight, stops: number[] = [];
+    for (let y = 60; y < end; y += 70) stops.push(y);
+    const problems: string[] = [];
+    for (const y of [...stops, end, ...stops.filter((_, i) => i % 4 === 0).reverse()]) {
+      window.scrollTo({ top: y, behavior: 'instant' });
+      await frame();
+      const bar = header.querySelector('.bar')!.getBoundingClientRect();
+      if (Math.round(bar.top) !== 0) problems.push(`${y}: the menu moved to ${bar.top}`);
+      const style = getComputedStyle(header), split = header.hasAttribute('data-split');
+      // The words at the top of the menu, then at the bottom: two sections can be under it at once.
+      for (const at of [bar.top + 1, bar.bottom - 1]) {
+        const side = at < parseFloat(header.style.getPropertyValue('--meet')) ? '--above' : '--below';
+        const under = sections.find((s) => { const r = s.getBoundingClientRect(); return r.top <= at && r.bottom > at; })!;
+        const behind = under.querySelector<HTMLElement>('.clearing div')!.style.getPropertyValue('--patch');
+        const ink = split ? { 'var(--white)': '255 255 255', 'var(--navy)': '10 30 70' }[header.style.getPropertyValue(side)]! : style.color;
+        const [low, high] = [light(ink), light(behind)].sort((a, b) => a - b) as [number, number];
+        const ratio = (high + 0.05) / (low + 0.05);
+        if (!(ratio >= 4.5)) problems.push(`${y}: ${ink} on ${behind}, ${ratio.toFixed(1)}`);
+      }
+    }
+    return problems;
+  });
+  expect(bad).toEqual([]);
+});
+
 test('scrolling back up brings the opening back', async ({ page }) => {
   await page.goto('/');
   await scrollTo(page, '[data-money]', 0.3);
@@ -94,17 +130,25 @@ test('questions open one at a time, with the keyboard too', async ({ page }) => 
   await expect(page.getByText('It depends on the size of the question.')).toBeHidden();
 });
 
-test('the phone menu opens, traps focus and closes', async ({ page }, info) => {
+test('the phone menu opens, keeps the keyboard inside and closes', async ({ page }, info) => {
   test.skip(info.project.name !== 'phone');
   await page.goto('/');
   await page.getByRole('button', { name: 'Menu' }).click();
   const menu = page.getByRole('dialog', { name: 'Menu' });
   await expect(menu.getByRole('link', { name: 'Solutions' })).toBeVisible();
+  await expect(menu).toHaveCSS('opacity', '1');
   expect(await problems(page)).toEqual([]);
+  await expect(menu.getByText('Contact us at:')).toBeVisible();
+  await expect(menu.getByRole('button', { name: 'Close menu' })).toBeFocused();
+  for (let i = 0; i < 12; i++) {
+    await page.keyboard.press('Tab');
+    expect(await page.evaluate(() => document.activeElement === document.body || !!document.activeElement?.closest('dialog'))).toBe(true);
+  }
   await page.keyboard.press('Escape');
   await expect(menu).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Menu' })).toBeFocused();
   await page.getByRole('button', { name: 'Menu' }).click();
-  await menu.getByRole('link', { name: 'Sample brief' }).click();
+  await menu.getByRole('button', { name: 'Close menu' }).click();
   await expect(menu).toBeHidden();
 });
 
@@ -123,7 +167,7 @@ test('no accessibility problems at the top, the green answer, the brief and the 
 
 test('nothing scrolls sideways at any common width', async ({ page }) => {
   await page.goto('/');
-  for (const width of [320, 360, 390, 768, 821, 981, 1024, 1280, 1920]) {
+  for (const width of [320, 360, 390, 768, 821, 981, 1024, 1240, 1280, 1920]) {
     await page.setViewportSize({ width, height: 800 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth), `at ${width}px`).toBeLessThanOrEqual(width);
   }

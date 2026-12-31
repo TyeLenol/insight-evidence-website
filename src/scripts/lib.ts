@@ -78,6 +78,8 @@ export function whileNear(el: Element, draw: (now: number, dt: number) => void) 
     raf = requestAnimationFrame(tick);
     const dt = Math.min(0.05, (now - prev) / 1000);
     prev = now;
+    // The page holds still behind an open menu, so the menu moves smoothly.
+    if (document.documentElement.hasAttribute('data-menu-open')) return;
     watchSpeed(dt);
     draw(now, dt);
   };
