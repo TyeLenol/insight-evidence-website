@@ -1,0 +1,107 @@
+---
+import { LINKS } from '../../data/site';
+const kinds = ['Published studies', 'Clinic records', 'Clinician interviews', 'Prices', 'Import data'];
+---
+
+<section class="pinned evidence on-navy" id="sample-brief" data-evidence>
+  <div data-stage>
+    <canvas aria-hidden="true"></canvas>
+    {kinds.map((k) => <span class="kind" data-kind aria-hidden="true">{k}</span>)}
+
+    <div class="step" data-step>
+      <h2>Bring one question.</h2>
+      <p>A market, a medicine or an investment. We start with what you have to decide, and by when.</p>
+    </div>
+    <div class="step" data-step>
+      <h2>We sort the evidence.</h2>
+      <p>Each dot is one piece of information. We check it for permission, quality and fit, and set aside what fails.</p>
+    </div>
+    <div class="step" data-step>
+      <h2>You get an evidence brief.</h2>
+      <p>The strong pieces line up as pages you can read. Every claim points to its source, and every gap is named.</p>
+    </div>
+
+    <article class="page on-white" data-page aria-label="Sample evidence brief">
+      <h3>Do Ghana’s medicine imports make the case for making them locally?</h3>
+      <p><strong>Short answer</strong><br /><span class="verdict" data-verdict>Look closer, but do not invest yet.</span></p>
+      <p>
+        <strong>What we know</strong><br /><span class="fact" data-fact>About 70% of Ghana’s medicines come from outside the country.</span>{' '}<span class="quiet">WHO Ghana, 2025</span>
+      </p>
+      <p><strong>Still unknown</strong><br />Which product, for whom, and at what price.</p>
+      <p class="note quiet">Sample from public sources. Not client work.</p>
+    </article>
+
+    <div class="step" data-step>
+      <h2>You make a decision you can defend.</h2>
+      <p>Go ahead, wait or walk away, and show anyone why.</p>
+      <p class="more"><a class="text-link tall" href={LINKS.solutions}>See what we do</a></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .evidence { --screens: 3.3; }
+  .kind { display: none; }
+  .step { padding: 0 24px 56px; }
+  .step h2 { font-size: 35px; }
+  .step p { max-width: 430px; margin-top: 16px; color: var(--soft); }
+  .step .more { margin-top: 14px; color: var(--white); }
+
+  .page {
+    max-width: 500px;
+    margin: 0 24px 56px;
+    padding: 24px;
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--navy);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .page h3 { font-size: 23px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.12; }
+  .page p { margin-top: 14px; }
+  .page strong { font-weight: 600; }
+  .page .quiet { color: var(--muted); }
+  .page .note { font-size: 15px; line-height: 1.4; }
+  .verdict {
+    padding-bottom: 5px;
+    font-size: 18px;
+    font-weight: 600;
+    background: linear-gradient(var(--turquoise), var(--turquoise)) no-repeat 0 100% / 100% 4px;
+  }
+  .fact { background: linear-gradient(#bdf1ed, #bdf1ed) no-repeat 0 0 / 100% 100%; }
+
+  :global(.js) .kind { display: block; position: absolute; opacity: 0; font-size: 15px; font-weight: 600; line-height: 20px; }
+  :global(.js) .step { position: absolute; left: 24px; right: 24px; bottom: calc(44px + var(--browser-bar)); padding: 0; opacity: 0; }
+  :global(.js) .page { position: absolute; max-width: none; margin: 0; opacity: 0; transform-origin: 50% 0; box-shadow: 0 30px 80px rgb(2 8 26 / 0.45); }
+
+  /* Short phones: a tighter page, so its text stays readable above the words. */
+  @media (max-width: 820px) and (max-height: 760px) {
+    .step h2 { font-size: 30px; }
+    .step p { margin-top: 10px; font-size: 17px; line-height: 1.4; }
+    .step .more { margin-top: 4px; }
+    :global(.js) .step { bottom: calc(24px + var(--browser-bar)); }
+    .page { padding: 18px 20px; font-size: 15px; line-height: 1.4; }
+    .page h3 { font-size: 20px; }
+    .page p { margin-top: 9px; }
+    .verdict { font-size: 16px; padding-bottom: 3px; }
+    .page .note { font-size: 14px; }
+  }
+  @media (min-width: 821px) {
+    .evidence { --screens: 3.4; }
+    .step { padding-inline: var(--edge); }
+    .step h2 { font-size: clamp(44px, 5vw, 84px); }
+    .step p { margin-top: 24px; }
+    .step .more { margin-top: 20px; }
+    .page { margin-inline: var(--edge); padding: 34px; font-size: clamp(17px, 1.4vw, 19px); }
+    .page h3 { font-size: 30px; }
+    .page p { margin-top: 20px; }
+    .verdict { font-size: 23px; }
+    :global(.js) .kind { font-size: 17px; }
+    :global(.js) .step { left: var(--edge); right: auto; top: 0; bottom: 0; width: 36%; display: flex; flex-direction: column; justify-content: center; }
+  }
+</style>
+
+<script>
+  import { startEvidence } from '../../scripts/evidence';
+  startEvidence(document.querySelector<HTMLElement>('[data-evidence]')!);
+</script>

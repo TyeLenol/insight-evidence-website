@@ -1,0 +1,33 @@
+<section class="pinned glass" data-glass>
+  <div data-stage>
+    <canvas aria-hidden="true"></canvas>
+    <div class="words" data-words>
+      <div class="text" data-text>
+        <h2>Here’s how <br />we find out.</h2>
+        <p>We turn scattered information into one evidence brief you can act on.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .glass { --screens: 2.6; }
+  .words { padding: 88px 24px; text-align: center; }
+  h2 { font-size: min(56px, 14.4vw); letter-spacing: -0.045em; }
+  p { max-width: 460px; margin: 24px auto 0; text-wrap: balance; color: var(--soft); }
+  :global(.js) .words { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 0 24px; }
+  :global(.js) .text { position: relative; }
+  @media (min-width: 821px) {
+    .glass { --screens: 2.7; }
+    h2 { font-size: min(9vw, 17vh, 168px); }
+    p { margin-top: 34px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .glass { --screens: 1; min-height: 600px; }
+  }
+</style>
+
+<script>
+  import { startGlass } from '../../scripts/glass';
+  startGlass(document.querySelector<HTMLElement>('[data-glass]')!);
+</script>

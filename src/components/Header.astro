@@ -1,0 +1,119 @@
+---
+import { LINKS, MAIN_MENU } from '../data/site';
+---
+
+<header class="header on-navy">
+  <div class="bar">
+    <a class="brand" href="/">
+      Insight &amp; Evidence
+      <span>Healthcare evidence for Africa</span>
+    </a>
+    <nav class="wide" aria-label="Main">
+      {MAIN_MENU.map((l) => <a href={l.href}>{l.label}</a>)}
+      <a class="button outline" href={LINKS.contact}>Start a conversation</a>
+    </nav>
+    <!-- Without JavaScript this goes to the links in the footer. With it, it opens the menu below. -->
+    <a class="open" href="#footer" data-open-menu>Menu</a>
+  </div>
+</header>
+
+<dialog class="menu on-navy" aria-label="Menu" data-menu>
+  <div class="menu-top">
+    <span class="brand">Insight &amp; Evidence</span>
+    <button type="button" data-close-menu>Close</button>
+  </div>
+  <nav aria-label="Main menu">
+    {MAIN_MENU.map((l) => <a href={l.href}>{l.label}</a>)}
+  </nav>
+  <a class="button" href={LINKS.contact}>Start a conversation</a>
+</dialog>
+
+<style>
+  .header { grid-area: 1 / 1; z-index: 2; pointer-events: none; color: var(--white); }
+  .bar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px var(--edge);
+  }
+  .bar > * { pointer-events: auto; }
+  .brand {
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+  .brand span { display: block; margin-top: 3px; font-family: var(--sans); font-size: 14px; font-weight: 500; letter-spacing: 0; }
+  .wide { display: none; }
+  .open, .menu-top button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    margin-right: -12px;
+    font-size: 17px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .menu {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 16px var(--edge) calc(32px + env(safe-area-inset-bottom));
+    border: 0;
+    background: var(--navy);
+    color: var(--white);
+  }
+  .menu[open] { display: flex; flex-direction: column; }
+  .menu-top { display: flex; justify-content: space-between; align-items: center; }
+  .menu-top button { border: 0; background: none; color: inherit; cursor: pointer; }
+  .menu nav { display: flex; flex-direction: column; margin: auto 0; }
+  .menu nav a {
+    padding: 10px 0;
+    font-family: var(--display);
+    font-size: clamp(40px, 12vw, 60px);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    text-decoration: none;
+  }
+
+  @media (min-width: 981px) {
+    .bar { padding-block: 24px; }
+    .brand { font-size: 23px; }
+    .brand span { font-size: 16px; }
+    .open { display: none; }
+    .wide { display: flex; gap: 32px; align-items: center; }
+    .wide a:not(.button) { padding: 12px 0; font-size: 17px; font-weight: 500; text-decoration: none; }
+    .outline { min-height: 46px; padding: 0 20px; font-size: 16px; color: inherit; background: none; border: 1.5px solid currentColor; }
+  }
+  @media (hover: hover) {
+    .wide a:not(.button):hover, .menu nav a:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 7px;
+    }
+  }
+</style>
+
+<script>
+  const open = document.querySelector<HTMLAnchorElement>('[data-open-menu]')!;
+  const menu = document.querySelector<HTMLDialogElement>('[data-menu]')!;
+  open.setAttribute('role', 'button');
+  open.setAttribute('aria-haspopup', 'dialog');
+  const show = (e: Event) => { e.preventDefault(); menu.showModal(); };
+  open.addEventListener('click', show);
+  open.addEventListener('keydown', (e) => { if (e.key === ' ') show(e); });
+  menu.addEventListener('click', (e) => {
+    if ((e.target as Element).closest('a, [data-close-menu]')) menu.close();
+  });
+  // Turning a tablet sideways brings the full menu back, so the panel closes.
+  matchMedia('(min-width: 981px)').addEventListener('change', () => menu.close());
+</script>

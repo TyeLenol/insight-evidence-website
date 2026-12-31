@@ -1,0 +1,52 @@
+---
+const questions = [
+  { q: 'What if the evidence does not exist?', a: 'We tell you. Knowing that nobody has the answer yet is useful, and the brief sets out what it would take to find it.' },
+  { q: 'How long does it take?', a: 'It depends on the question and the permissions it needs. We agree the timing with you before any work starts.' },
+  { q: 'What does it cost?', a: 'It depends on the size of the question. Tell us what you have to decide, and we will tell you what it would take.' },
+  { q: 'Do you sell patient data?', a: 'No. Where a question needs health data, permission, ethics and quality are checked first, and results never identify anyone.' },
+];
+---
+
+<section class="questions on-white">
+  <h2>Before you write to us</h2>
+  <div class="list">
+    {questions.map(({ q, a }) => (
+      <details name="questions">
+        <summary>
+          <h3>{q}</h3>
+          <svg aria-hidden="true" width="28" height="28" viewBox="0 0 34 34"><path d="M17 4v26M4 17h26" stroke="currentColor" stroke-width="3" stroke-linecap="round" /></svg>
+        </summary>
+        <p>{a}</p>
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  .questions { display: flex; flex-direction: column; gap: 32px; padding: 78px var(--edge); background: #e4f7f5; }
+  h2 { font-size: 40px; }
+  .list { min-width: 0; border-bottom: 1px solid #a9d9d6; }
+  details { border-top: 1px solid #a9d9d6; }
+  summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 0; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  h3 { font-size: 24px; letter-spacing: -0.025em; line-height: 1.15; }
+  svg { flex: none; transition: rotate 0.26s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  details[open] svg { rotate: 45deg; }
+  p { max-width: 620px; padding-bottom: 28px; color: var(--muted); }
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), content-visibility 0.28s allow-discrete;
+  }
+  details[open]::details-content { height: auto; }
+  @media (hover: hover) {
+    summary:hover { color: var(--turquoise-dark); }
+  }
+  @media (min-width: 821px) {
+    .questions { flex-direction: row; gap: 64px; padding-block: 120px; }
+    h2 { flex: 1 1 0; font-size: clamp(44px, 4.7vw, 76px); }
+    .list { flex: 1.7 1 0; }
+    summary { padding: 26px 0; }
+    h3 { font-size: clamp(26px, 2.5vw, 32px); }
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+import { LINKS } from '../data/site';
+---
+
+<section class="ask on-navy" aria-labelledby="ask-title">
+  <h2 id="ask-title">What do you need to <br class="wide-only" />know before you act?</h2>
+  <div class="actions">
+    <a class="button" href={LINKS.contact}>Start a conversation</a>
+    <a class="text-link tall" href={LINKS.partner}>Explore partnerships</a>
+  </div>
+</section>
+
+<style>
+  .ask {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    padding: 56px var(--edge) 52px;
+    background: var(--navy);
+    color: var(--white);
+  }
+  h2 { font-size: 38px; line-height: 1.04; }
+  .wide-only { display: none; }
+  .actions { flex: none; align-self: flex-start; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+  .button { min-height: 60px; padding: 0 32px; font-size: 19px; }
+  .text-link { font-size: 19px; text-underline-offset: 7px; }
+  @media (min-width: 821px) {
+    .ask { flex-direction: row; align-items: center; justify-content: space-between; gap: 48px; padding-block: 72px 64px; }
+    h2 { font-size: clamp(44px, 4.3vw, 76px); }
+    .wide-only { display: inline; }
+    .actions { align-self: auto; }
+  }
+</style>

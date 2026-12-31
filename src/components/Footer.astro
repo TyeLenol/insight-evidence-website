@@ -1,0 +1,101 @@
+---
+import { EMAIL, FOOTER_MENU, LINKS } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer on-navy" id="footer">
+  <div class="name" data-name role="img" aria-label="Insight &amp; Evidence">
+    <span aria-hidden="true">Insight &amp; Evidence</span>
+    <canvas aria-hidden="true"></canvas>
+  </div>
+  <div class="links">
+    {
+      FOOTER_MENU.map((group) => (
+        <nav aria-label={group.title}>
+          <h2>{group.title}</h2>
+          <ul>
+            {group.links.map((l) => (
+              <li><a class="plain" href={l.href}>{l.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      ))
+    }
+    <div class="contact">
+      <h2>Contact us at:</h2>
+      <a class="plain email" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+      <a class="text-link tall" href={LINKS.contact}>Bring us your evidence question</a>
+    </div>
+  </div>
+  <div class="legal">
+    <p class="owner">© {year} Insight &amp; Evidence <a class="plain" href={LINKS.privacy}>Privacy</a></p>
+    <p>
+      Compliant with Ghana’s Data Protection Act (Act 843). Aligned with GDPR and HIPAA.<br />
+      General information. Not medical, legal or investment advice.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    --gutter: 24px;
+    --row: 44px;
+    padding: 64px var(--gutter) 0;
+    background: var(--navy-deep);
+    color: var(--white);
+  }
+  .name span { font-family: var(--display); font-size: 12vw; font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
+  .name canvas { display: none; width: 100%; }
+  :global(.js) .name span { display: none; }
+  :global(.js) .name canvas { display: block; }
+  /* Holds the space before the name is drawn, so nothing jumps. */
+  :global(.js) .name { min-height: 38vw; }
+
+  .links { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 0; padding: 40px 0; }
+  h2 { margin-bottom: 8px; font-size: 22px; letter-spacing: -0.02em; line-height: 1.2; }
+  .plain {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--row);
+    font-size: 18px;
+    line-height: 1.25;
+    white-space: nowrap;
+    text-decoration: none;
+    color: var(--soft);
+  }
+  .contact { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: flex-start; }
+  .plain.email { font-size: min(20px, 5.6vw); font-weight: 500; color: var(--turquoise); }
+  .contact .text-link { margin-top: 8px; min-height: var(--row); text-underline-offset: 7px; }
+
+  .legal {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 8px 40px;
+    padding: 20px 0 22px;
+    border-top: 1px solid rgb(185 199 228 / 0.24);
+    font-size: 14px;
+    color: var(--soft);
+  }
+  .owner { display: flex; align-items: center; gap: 28px; }
+  .owner .plain { font-size: 15px; color: var(--white); }
+
+  @media (hover: hover) {
+    .plain:hover { text-decoration: underline; text-decoration-color: var(--turquoise); text-decoration-thickness: 2px; text-underline-offset: 7px; }
+  }
+  @media (min-width: 821px) {
+    .footer { --gutter: clamp(20px, 2.2vw, 44px); --row: clamp(44px, 3.3vw, 64px); padding-top: 88px; }
+    :global(.js) .name { min-height: 11vw; }
+    .links { grid-template-columns: 39.8% 1fr auto; gap: 0; padding: 56px 0 80px; }
+    h2 { margin-bottom: 12px; font-size: clamp(22px, 1.95vw, 38px); }
+    .plain, .contact .text-link { font-size: clamp(18px, 1.5vw, 30px); }
+    .plain.email { font-size: clamp(19px, 1.72vw, 34px); }
+    .contact { grid-column: auto; }
+    .contact .text-link { margin-top: 10px; }
+    .legal { flex-direction: row; align-items: center; justify-content: space-between; padding: 22px 0 26px; font-size: 15px; }
+  }
+</style>
+
+<script>
+  import { startName } from '../scripts/name';
+  startName(document.querySelector<HTMLElement>('[data-name]')!);
+</script>

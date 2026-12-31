@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://insightandevidence.com/sitemap-index.xml
