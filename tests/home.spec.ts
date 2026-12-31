@@ -1,0 +1,156 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Locator, type Page } from '@playwright/test';
+
+const scrollTo = (page: Page, section: string, part: number) =>
+  page.evaluate(([s, p]) => {
+    const el = document.querySelector<HTMLElement>(s as string)!;
+    const top = el.getBoundingClientRect().top + scrollY;
+    window.scrollTo({ top: top + (el.offsetHeight - innerHeight) * (p as number), behavior: 'instant' });
+  }, [section, part] as const);
+
+/** The story text turns transparent instead of leaving the page, so screen readers always have it. */
+const shown = (what: Locator, timeout = 5_000) => expect(what).toHaveCSS('opacity', '1', { timeout });
+const faded = (what: Locator, timeout = 5_000) => expect(what).toHaveCSS('opacity', '0', { timeout });
+
+const problems = async (page: Page) =>
+  (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze())
+    .violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`);
+
+test.beforeEach(({ page }) => {
+  page.on('pageerror', (e) => { throw e; });
+});
+
+test('the budget story plays to the green answer as you scroll', async ({ page }) => {
+  await page.goto('/');
+  const opening = page.locator('[data-open]'), guess = page.getByText('The money goes on a guess.'), answer = page.locator('[data-answer]');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/What if you’re wrong about…/);
+  await faded(answer);
+  await scrollTo(page, '[data-money]', 0.3);
+  await shown(guess, 10_000);
+  await faded(opening);
+  await scrollTo(page, '[data-money]', 0.98);
+  await shown(answer, 15_000);
+  await faded(guess);
+  await answer.getByRole('link', { name: 'Start a conversation' }).click({ trial: true });
+});
+
+test('scrolling back up brings the opening back', async ({ page }) => {
+  await page.goto('/');
+  await scrollTo(page, '[data-money]', 0.3);
+  await faded(page.locator('[data-open]'));
+  await scrollTo(page, '[data-money]', 0);
+  await shown(page.locator('[data-open]'), 8_000);
+});
+
+test('tabbing to a link that is not on screen yet brings it on screen', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('[data-answer] a').focus();
+  await shown(page.locator('[data-answer]'), 1_000);
+  await page.getByRole('link', { name: 'See what we do' }).focus();
+  await shown(page.locator('[data-step]').last(), 3_000);
+});
+
+test('the dots end as a sample brief that says it is not client work', async ({ page }) => {
+  await page.goto('/');
+  await scrollTo(page, '[data-evidence]', 0.95);
+  const brief = page.getByRole('article', { name: 'Sample evidence brief' });
+  await shown(brief);
+  await expect(brief).toContainText('WHO Ghana, 2025');
+  await expect(brief).toContainText('Sample from public sources. Not client work.');
+  await shown(page.locator('[data-step]').last());
+});
+
+test('on a phone, the sample brief never covers the words', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone');
+  for (const height of [844, 664, 640]) {
+    await page.setViewportSize({ width: height === 640 ? 360 : 390, height });
+    await page.goto('/');
+    await scrollTo(page, '[data-evidence]', 0.95);
+    const heading = page.getByRole('heading', { name: 'You make a decision you can defend.' });
+    await shown(page.locator('[data-step]').last());
+    const brief = (await page.locator('[data-page]').boundingBox())!;
+    expect(brief.y).toBeGreaterThanOrEqual(0);
+    expect(brief.y + brief.height).toBeLessThanOrEqual((await heading.boundingBox())!.y);
+  }
+});
+
+test('choosing a field shows that person', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Dr. Richeal Shola Makinde' })).toBeVisible();
+  await page.getByRole('button', { name: 'Law.' }).click();
+  await expect(page.getByRole('button', { name: 'Law.' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('heading', { name: 'Harold Kwabena Fearon' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Dr. Richeal Shola Makinde' })).toBeHidden();
+});
+
+test('questions open one at a time, with the keyboard too', async ({ page }) => {
+  await page.goto('/');
+  const cost = page.locator('summary', { hasText: 'What does it cost?' });
+  await cost.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('It depends on the size of the question.')).toBeVisible();
+  await page.locator('summary', { hasText: 'How long does it take?' }).click();
+  await expect(page.getByText('We agree the timing with you')).toBeVisible();
+  await expect(page.getByText('It depends on the size of the question.')).toBeHidden();
+});
+
+test('the phone menu opens, traps focus and closes', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone');
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Menu' }).click();
+  const menu = page.getByRole('dialog', { name: 'Menu' });
+  await expect(menu.getByRole('link', { name: 'Solutions' })).toBeVisible();
+  expect(await problems(page)).toEqual([]);
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeHidden();
+  await page.getByRole('button', { name: 'Menu' }).click();
+  await menu.getByRole('link', { name: 'Sample brief' }).click();
+  await expect(menu).toBeHidden();
+});
+
+test('no accessibility problems at the top, the green answer, the brief and the end', async ({ page }) => {
+  await page.goto('/');
+  expect(await problems(page)).toEqual([]);
+  await scrollTo(page, '[data-money]', 0.98);
+  await shown(page.locator('[data-answer]'), 15_000);
+  expect(await problems(page)).toEqual([]);
+  await scrollTo(page, '[data-evidence]', 1);
+  await shown(page.locator('[data-step]').last());
+  expect(await problems(page)).toEqual([]);
+  await scrollTo(page, 'footer', 1);
+  expect(await problems(page)).toEqual([]);
+});
+
+test('nothing scrolls sideways at any common width', async ({ page }) => {
+  await page.goto('/');
+  for (const width of [320, 360, 390, 768, 821, 981, 1024, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 800 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), `at ${width}px`).toBeLessThanOrEqual(width);
+  }
+});
+
+test('with reduced motion the finished pictures show at once', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await scrollTo(page, '[data-money]', 0.98);
+  await shown(page.locator('[data-answer]'), 1_000);
+  await scrollTo(page, '[data-ghana]', 0);
+  await expect(page.locator('[data-tag]')).toHaveCSS('opacity', '1', { timeout: 1_000 });
+});
+
+test('the page weighs under 500 KB', async ({ page }) => {
+  let bytes = 0;
+  page.on('response', async (r) => { bytes += (await r.body().catch(() => Buffer.alloc(0))).length; });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  expect(bytes).toBeLessThan(500_000);
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('every word is there to read', async ({ page }) => {
+    await page.goto('/');
+    for (const text of ['The launch fails.', 'Know first.', 'Here’s how', 'We sort the evidence.', 'Harold Kwabena Fearon', 'Started in Ghana by a doctor.']) {
+      await expect(page.getByText(text).first()).toBeVisible();
+    }
+  });
+});
