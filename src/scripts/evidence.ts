@@ -94,9 +94,9 @@ export function startEvidence(section: HTMLElement) {
     // the page
     page.style.width = `${wide ? Math.min(500, W * 0.4) : W - 48}px`;
     const pageX = wide ? cx - page.offsetWidth / 2 : 24;
-    // On a phone the page sits above the words. On a short phone it moves up, then shrinks to fit.
-    const room = Math.min(brief.offsetTop, decide.offsetTop) - 20;
-    const pageY = wide ? (H - page.offsetHeight) / 2 + 20 : clamp(room - page.offsetHeight, 20, 70);
+    // On a phone the page sits between the menu bar and the words. On a short phone it shrinks to fit.
+    const room = Math.min(brief.offsetTop, decide.offsetTop) - 16;
+    const pageY = wide ? (H - page.offsetHeight) / 2 + 20 : clamp(room - page.offsetHeight, 64, 76);
     const shrink = wide ? 1 : Math.min(1, (room - pageY) / page.offsetHeight);
     page.style.left = `${pageX}px`;
     page.style.top = `${pageY}px`;

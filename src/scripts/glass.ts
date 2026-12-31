@@ -1,12 +1,13 @@
 import { createTimeline } from 'animejs';
 import { DISPLAY, between, clamp, fitCanvas, lerp, need, onLayout, pen, reducedMotion, smooth, whileNear, wideScreen } from './lib';
+import { tellBar } from './bar';
 
 /**
  * "Here's how we find out." Scrolling drives all of it: green turns navy, the magnifying glass
  * grows with the text inside it, holds still to be read, then we go through the glass.
  */
 const GREEN = [11, 128, 96], NAVY = [10, 30, 70];
-const mix = (k: number) => `rgb(${GREEN.map((c, i) => Math.round(lerp(c, NAVY[i]!, k))).join(',')})`;
+const mix = (k: number) => GREEN.map((c, i) => Math.round(lerp(c, NAVY[i]!, k))) as [number, number, number];
 type Stops = [number, string][];
 
 export function startGlass(section: HTMLElement) {
@@ -117,12 +118,14 @@ export function startGlass(section: HTMLElement) {
   function draw() {
     const { navy, size, tilt, through } = glass;
     const diagonal = Math.hypot(W, H);
-    const background = mix(navy);
+    const now = mix(navy);
+    const background = `rgb(${now.join()})`;
+    tellBar(section, now);
     const grow = lerp(0.36, 1, size);
     const settle = smooth(through);
     const r = R * grow + through ** 3 * diagonal * 1.05;
     const x = W / 2;
-    const y = lerp(lerp(H * 0.5, H * (wide ? 0.46 : 0.43), size), H * 0.5, settle);
+    const y = lerp(lerp(H * 0.5, H * (wide ? 0.53 : 0.43), size), H * 0.5, settle);
     g.fillStyle = background;
     g.fillRect(0, 0, W, H);
     if (r < diagonal * 0.9) drawHandle(x, y, r, (wide ? 0.8 : 1.16) + lerp(0.28, -0.1, tilt));

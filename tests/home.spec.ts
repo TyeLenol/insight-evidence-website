@@ -34,6 +34,32 @@ test('the budget story plays to the green answer as you scroll', async ({ page }
   await answer.getByRole('link', { name: 'Start a conversation' }).click({ trial: true });
 });
 
+test('the menu stays on screen and readable all the way down and back up', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('banner')).toHaveCount(1);
+  const bad = await page.evaluate(async () => {
+    const header = document.querySelector<HTMLElement>('[data-header]')!;
+    const light = (c: string) => {
+      const [r, g, b] = c.match(/[\d.]+/g)!.slice(0, 3).map((v) => { const x = +v / 255; return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; });
+      return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+    };
+    const frame = () => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));
+    const end = document.documentElement.scrollHeight - innerHeight, stops: number[] = [];
+    for (let y = 60; y < end; y += 70) stops.push(y);
+    const problems: string[] = [];
+    for (const y of [...stops, end, ...stops.filter((_, i) => i % 4 === 0).reverse()]) {
+      window.scrollTo({ top: y, behavior: 'instant' });
+      await frame();
+      const css = getComputedStyle(header), solid = /^rgb\(/.test(css.backgroundColor);
+      const [low, high] = [light(css.color), light(css.backgroundColor)].sort((a, b) => a - b) as [number, number];
+      const ratio = (high + 0.05) / (low + 0.05);
+      if (!solid || ratio < 4.5 || header.getBoundingClientRect().top !== 0) problems.push(`${y}: ${css.color} on ${css.backgroundColor}, ${ratio.toFixed(1)}`);
+    }
+    return problems;
+  });
+  expect(bad).toEqual([]);
+});
+
 test('scrolling back up brings the opening back', async ({ page }) => {
   await page.goto('/');
   await scrollTo(page, '[data-money]', 0.3);

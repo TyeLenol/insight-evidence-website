@@ -3,6 +3,7 @@ import {
   COLOR, DISPLAY, MAP, all, between, clamp, dotBatch, fitCanvas, letClicksThroughFaded, lerp, need, onLayout, pen,
   reducedMotion, seeded, showOnFocus, smooth, whileNear, wideScreen,
 } from './lib';
+import { tellBar } from './bar';
 import { makeRipple } from './ripple';
 
 /**
@@ -14,6 +15,8 @@ import { makeRipple } from './ripple';
  */
 const START_AT = [0.05, 0.19, 0.35, 0.51, 0.67]; // scroll position, 0 to 1, that lets each part begin
 const FULLNESS = [1, 0.72, 0.3, 0]; // how full the word "budget" is after each part
+const BAR = { navy: [10, 30, 70], red: [215, 38, 61], green: [11, 128, 96] } satisfies Record<string, [number, number, number]>;
+const BAR_MIDDLE = 36;
 const RED_LEVEL = [0, 0.1, 0.24, 1.04]; // how high the red has risen after each part
 
 export function startMoney(section: HTMLElement) {
@@ -163,6 +166,7 @@ export function startMoney(section: HTMLElement) {
     const drift = calm ? 0 : 1.4;
     const r = wide ? 2 : 1.4;
     for (const d of mapDots) {
+      if (d.y < 72) continue; // keeps the menu's words clear of dots on short screens
       ripple.move(d.x + Math.sin(t * 0.6 + d.a * 6.28) * drift, d.y + Math.cos(t * 0.5 + d.b * 6.28) * drift + fall * 60 * d.a, spot);
       dots.add(spot[0], spot[1], r, d.ghana ? COLOR.turquoise : COLOR.mapDot, (d.ghana ? 1 : 0.4 + d.b * 0.4) * strength);
     }
@@ -187,6 +191,8 @@ export function startMoney(section: HTMLElement) {
     const wordIn = smooth(between(part.word, 0.35, 1));
     const green = smooth(between(know, 0.04, 0.62));
     const redY = H - red * H;
+    const greenY = H - green * 1.04 * H;
+    tellBar(section, greenY < BAR_MIDDLE ? BAR.green : redY < BAR_MIDDLE ? BAR.red : BAR.navy);
 
     const running = Math.max(0, ...drains.map((p) => (p > 0 && p < 1 ? Math.min(between(p, 0.04, 0.16), 1 - between(p, 0.74, 0.9)) : 0)));
     if (running > 0 && full > 0) {
@@ -200,7 +206,7 @@ export function startMoney(section: HTMLElement) {
       leaks.forEach(([x, y], i) => g.fillRect(x, y, (wide ? 3 : 2) * running, Math.max(0, redY - y) * clamp(running * 1.6 - (i % 3) * 0.2) + 8));
     }
     if (red > 0.001 && green < 1) flood(g, COLOR.red, redY, wave, 1);
-    if (green > 0) flood(g, COLOR.green, H - green * 1.04 * H, wave, 1);
+    if (green > 0) flood(g, COLOR.green, greenY, wave, 1);
 
     if (wordIn > 0) {
       g.globalAlpha = wordIn * lerp(0.42, 1, between(part.fails, 0.3, 0.9));

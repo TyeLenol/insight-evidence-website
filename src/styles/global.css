@@ -9,6 +9,7 @@
   --white: #fff;
   --soft: #b9c7e4; /* quiet text on navy */
   --muted: #3a4a6b; /* quiet text on white */
+  --mint: #e4f7f5;
   --red-text: #ff5a67;
 
   --display: 'Funnel Display Variable', system-ui, sans-serif;
@@ -24,6 +25,9 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; background: var(--navy); }
+/* Keeps a link the keyboard lands on clear of the menu bar. Full-screen stories still start at the very top. */
+.js { scroll-padding-top: 90px; }
+.js .pinned { scroll-margin-top: -90px; }
 body, h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
 ul { list-style: none; }
 button { font: inherit; }
@@ -37,13 +41,7 @@ body {
   color: var(--navy);
   background: var(--white);
   -webkit-font-smoothing: antialiased;
-  /* The menu shares the first row with the first section, so it stays with it while it is pinned. */
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
 }
-main { display: contents; }
-main > :first-child { grid-row: 1; }
-main > *, body > footer { grid-column: 1; }
 
 h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.04em; line-height: 1; text-wrap: balance; }
 .small-heading { font-family: var(--sans); font-size: var(--small-heading); letter-spacing: 0; line-height: 1.3; }
