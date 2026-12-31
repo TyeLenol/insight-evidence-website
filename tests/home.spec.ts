@@ -148,7 +148,7 @@ test('the phone menu opens, keeps the keyboard inside and closes', async ({ page
   await expect(menu).toBeHidden();
   await expect(page.getByRole('button', { name: 'Menu' })).toBeFocused();
   await page.getByRole('button', { name: 'Menu' }).click();
-  await menu.getByRole('link', { name: 'Sample brief' }).click();
+  await menu.getByRole('button', { name: 'Close menu' }).click();
   await expect(menu).toBeHidden();
 });
 
@@ -167,7 +167,7 @@ test('no accessibility problems at the top, the green answer, the brief and the 
 
 test('nothing scrolls sideways at any common width', async ({ page }) => {
   await page.goto('/');
-  for (const width of [320, 360, 390, 768, 821, 981, 1024, 1280, 1920]) {
+  for (const width of [320, 360, 390, 768, 821, 981, 1024, 1240, 1280, 1920]) {
     await page.setViewportSize({ width, height: 800 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth), `at ${width}px`).toBeLessThanOrEqual(width);
   }
