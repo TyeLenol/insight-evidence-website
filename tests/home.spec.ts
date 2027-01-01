@@ -130,6 +130,23 @@ test('questions open one at a time, with the keyboard too', async ({ page }) => 
   await expect(page.getByText('It depends on the size of the question.')).toBeHidden();
 });
 
+test('the Menu button changes colour under the mouse, on every background', async ({ page }, info) => {
+  test.skip(info.project.name === 'phone', 'phones have no mouse');
+  await page.goto('/');
+  const menu = page.locator('[data-open-menu]');
+  for (const [section, color] of [['[data-ghana]', 'rgb(42, 208, 200)'], ['#what-changes', 'rgb(10, 119, 116)']] as const) {
+    await page.mouse.move(5, 400);
+    await page.evaluate((s) => window.scrollTo({ top: document.querySelector<HTMLElement>(s)!.getBoundingClientRect().top + scrollY + 20, behavior: 'instant' }), section);
+    await menu.hover();
+    await expect(menu).toHaveCSS('color', color);
+    await expect(menu.locator('svg')).toHaveCSS('color', color);
+  }
+  // Turquoise could not be read on the green answer, so there the word is underlined instead.
+  await scrollTo(page, '[data-money]', 0.98);
+  await menu.hover();
+  await expect(menu).toHaveCSS('text-decoration-line', 'underline');
+});
+
 test('the menu opens, keeps the keyboard inside and closes', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Menu' }).click();
