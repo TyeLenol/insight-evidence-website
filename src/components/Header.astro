@@ -1,5 +1,4 @@
 ---
-import { LINKS } from '../data/site';
 import Menu from './Menu.astro';
 import Plus from './Plus.astro';
 ---
@@ -10,11 +9,8 @@ import Plus from './Plus.astro';
       <img class="logo" src="/favicon.svg" alt="" width="46" height="46" />
       <b>Insight &amp; Evidence</b>
     </a>
-    <nav class="actions" aria-label="Main">
-      <a class="button outline" href={LINKS.contact}>Start a conversation</a>
-      <!-- Without JavaScript this goes to the links in the footer. With it, it opens the menu below. -->
-      <a class="open" href="#footer" data-open-menu>Menu <Plus /></a>
-    </nav>
+    <!-- Without JavaScript this goes to the links in the footer. With it, it opens the menu below. -->
+    <a class="open" href="#footer" data-open-menu>Menu <Plus /></a>
   </div>
 </header>
 
@@ -48,9 +44,6 @@ import Plus from './Plus.astro';
     line-height: 1.2;
     text-decoration: none;
   }
-  .actions { display: flex; align-items: center; gap: 20px; }
-  /* On a phone the button is inside the menu instead. */
-  .button.outline { display: none; }
   /* Phones have little height to spare, so the bar gets smaller once you scroll. */
   @media (max-width: 1239px) {
     [data-scrolled] .bar { padding-block: 6px; }
@@ -67,9 +60,6 @@ import Plus from './Plus.astro';
     text-decoration: none;
   }
 
-  @media (min-width: 821px) {
-    .button.outline { display: inline-flex; min-height: 44px; padding: 0 17px; font-size: 16px; color: inherit; background: none; border: 1.5px solid currentColor; }
-  }
   @media (min-width: 1240px) {
     .bar { padding-block: 24px; }
     [data-scrolled] .bar { padding-block: 12px; }
@@ -77,27 +67,11 @@ import Plus from './Plus.astro';
     .logo { width: 48px; height: 48px; padding: 4px; border-radius: 12px; }
     .open { font-size: 18px; }
   }
-  @media (hover: hover) {
-    .outline:hover { background: var(--white); border-color: var(--white); color: var(--navy); }
-    .header[data-text='navy'] .outline:hover { background: var(--navy); border-color: var(--navy); color: var(--white); }
-  }
-
   .header[data-split] .bar {
     color: transparent;
     background: linear-gradient(var(--above) var(--meet), var(--below) var(--meet));
     -webkit-background-clip: text;
     background-clip: text;
-  }
-  .header[data-split] .outline { position: relative; border-color: transparent; }
-  .header[data-split] .outline::before {
-    --y: calc(var(--meet) - var(--button-top));
-    content: '';
-    position: absolute;
-    inset: -1.5px;
-    padding: 1.5px;
-    border-radius: inherit;
-    background: linear-gradient(var(--above) var(--y), var(--below) var(--y));
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   }
   :global(.clearing) { display: none; }
   :global(.js .clearing) { display: block; position: absolute; z-index: 2; inset: 0; pointer-events: none; }
