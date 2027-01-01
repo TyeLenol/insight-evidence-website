@@ -1,0 +1,50 @@
+---
+import Sheet from './Sheet.astro';
+/** The bars are in true proportion to each other: 65, 40 and 25. */
+---
+
+<Sheet id="why" tone="white" label="Why check first" class="forecast-sheet">
+  <div class="forecast">
+    <div>
+      <h2>A confident forecast is still a guess.</h2>
+      <p class="lead">Africa’s medicines market, as two respected firms put it.</p>
+      <p class="note">The two may count differently, so read it as a warning, not a measure.</p>
+    </div>
+    <div class="bars">
+      <div>
+        <p data-caption><strong>$40 to $65 billion</strong> expected by 2020 <span>McKinsey, 2015</span></p>
+        <div class="bar expected" data-bar aria-hidden="true"></div>
+      </div>
+      <div>
+        <p data-caption><strong>$25 billion</strong> reported for 2022 <span>IQVIA, 2024</span></p>
+        <div class="bar reported" data-bar aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</Sheet>
+
+<style>
+  :global(.forecast-sheet) { --hold: 40vh; }
+  .forecast { --full: 34vh; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; padding: 92px var(--edge) 0; }
+  h2 { font-size: 42px; letter-spacing: -0.05em; line-height: 0.98; }
+  .lead { margin-top: 16px; }
+  .note { margin-top: 12px; font-size: 16px; color: var(--muted); }
+  .bars { display: flex; align-items: flex-end; gap: 16px; overflow: clip; }
+  .bars > div { flex: 1 1 0; min-width: 0; }
+  .bars p { padding-bottom: 14px; font-size: 16px; line-height: 1.35; }
+  .bars strong { display: block; margin-bottom: 8px; font-family: var(--display); font-size: 30px; font-weight: 500; letter-spacing: -0.045em; line-height: 1; }
+  .bars span { display: block; color: var(--muted); }
+  .bar { border-radius: 6px 6px 0 0; transform-origin: 50% 100%; }
+  .expected { height: var(--full); background: linear-gradient(#cfe9f0 0 38.46%, var(--navy) 38.46%); }
+  .reported { height: calc(var(--full) * 25 / 65); background: var(--turquoise); }
+  @media (min-width: 821px) {
+    .forecast { --full: min(62vh, 100vh - 300px); flex-direction: row; gap: 72px; padding-top: 130px; }
+    .forecast > div:first-child { flex: 1.05 1 0; min-width: 0; }
+    h2 { font-size: clamp(56px, 6vw, 110px); }
+    .lead { margin-top: 28px; }
+    .note { font-size: 18px; }
+    .bars { flex: 1 1 0; min-width: 0; gap: 28px; }
+    .bars p { font-size: 18px; }
+    .bars strong { font-size: clamp(34px, 3.5vw, 62px); }
+  }
+</style>

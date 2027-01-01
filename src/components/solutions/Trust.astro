@@ -1,0 +1,41 @@
+---
+import Rising from './Rising.astro';
+const promises = [
+  { title: 'The question comes first', text: 'We agree on the decision first, then look only for evidence that fits it.' },
+  { title: 'Permission comes first', text: 'If a question needs data, we first find out who holds it and whether it may be used. We never promise access.' },
+  { title: 'Limits are stated', text: 'We say plainly what the evidence cannot show, so nobody finds out later.' },
+];
+---
+
+<section class="trust on-navy" id="trust">
+  <h2 aria-label="Trust is part of the evidence." data-rise><Rising text="Trust is | part / of the | evidence." /></h2>
+  <ul>
+    {promises.map((p) => (
+      <li>
+        <span class="line" data-line aria-hidden="true"></span>
+        <h3>{p.title}</h3>
+        <p>{p.text}</p>
+      </li>
+    ))}
+  </ul>
+  <p class="law">We comply with Ghana’s Data Protection Act, 2012 (Act 843). Our privacy practices are designed to align with the EU GDPR and the US HIPAA rules.</p>
+</section>
+
+<style>
+  .trust { position: relative; padding: 84px var(--edge); background: var(--navy); color: var(--white); }
+  h2 { font-size: min(15.4vw, 72px); letter-spacing: -0.055em; line-height: 0.95; text-wrap: initial; }
+  ul { display: flex; flex-direction: column; gap: 32px; margin-top: 44px; }
+  li { position: relative; flex: 1 1 0; min-width: 0; padding-top: 20px; }
+  .line { position: absolute; inset: 0 0 auto; height: 2px; background: var(--turquoise); transform-origin: 0 50%; }
+  h3 { font-size: 27px; letter-spacing: -0.03em; line-height: 1.1; }
+  p { margin-top: 12px; color: var(--soft); text-wrap: pretty; }
+  .law { max-width: 48em; margin-top: 36px; font-size: 16px; }
+  @media (min-width: 821px) {
+    .trust { padding-block: 150px 130px; }
+    h2 { font-size: min(10.4vw, 200px); }
+    ul { flex-direction: row; gap: 48px; margin-top: 84px; }
+    li { padding-top: 28px; }
+    h3 { font-size: clamp(26px, 2.3vw, 42px); }
+    .law { margin-top: 64px; font-size: 18px; }
+  }
+</style>

@@ -1,0 +1,54 @@
+---
+import Lit from './Lit.astro';
+const steps = [
+  { title: 'We talk.', lead: '30 minutes on Google Meet with our founder.', text: 'Tell Dr. Makinde the decision you face and when it is due. You suggest a time and we confirm it.' },
+  { title: 'We check.', lead: 'We find the best way to answer your question.', text: 'We look at what is already known, what is missing and how to fill the gap.' },
+  { title: 'We research.', lead: 'Weak evidence is set aside, and we record why.', text: 'We use methods that fit your question, and we write down their limits.' },
+  { title: 'You get the brief.', lead: 'A clear answer you can explain to anyone.', text: 'We go through it with you: what we know, where it comes from and what is still unknown.' },
+];
+---
+
+<section class="steps on-navy" id="steps" data-steps>
+  <div class="stage" data-fit>
+    <h2>From your question to your brief</h2>
+    <ol>
+      {steps.map((s) => (
+        <li data-step>
+          <h3><Lit text={s.title} /></h3>
+          <div>
+            <p class="lead"><Lit text={s.lead} /></p>
+            <p class="text" data-detail>{s.text}</p>
+          </div>
+          <span class="rule" aria-hidden="true"><span data-rule></span></span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .steps { position: relative; background: var(--navy); color: var(--white); }
+  .stage { display: flex; flex-direction: column; padding: 84px var(--edge) 72px; }
+  h2 { margin-bottom: 14px; font-size: 42px; letter-spacing: -0.05em; }
+  ol { margin: 0; padding: 0; list-style: none; }
+  li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 12px; padding: 26px 0 28px; }
+  h3 { --lit: var(--white); width: fit-content; font-size: min(34px, 9.4vw); letter-spacing: -0.05em; line-height: 1.06; white-space: nowrap; }
+  .lead { --lit: var(--turquoise); font-family: var(--display); font-size: 24px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; color: var(--turquoise); }
+  .text { margin-top: 8px; font-size: 17px; line-height: 1.45; text-wrap: pretty; }
+  .rule { position: absolute; inset: auto 0 0; height: 2px; background: #24396b; }
+  .rule span { position: absolute; inset: 0; background: var(--turquoise); transform-origin: 0 50%; }
+  @media (min-width: 821px) {
+    .stage { justify-content: space-between; min-height: 100vh; padding-block: clamp(99px, 14vh, 124px) min(28px, 3vh); }
+    h2 { margin-bottom: min(30px, 2.4vh); font-size: min(5.5vw, 9vh); }
+    ol { flex: 1; display: flex; flex-direction: column; }
+    li { flex: 1 1 auto; max-height: 190px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; padding: max(4px, calc(3.4vh - 14px)) 0; }
+    h3 { font-size: min(4.4vw, 8.6vh); }
+    .lead { font-size: clamp(22px, 1.85vw, 36px); }
+    .text { font-size: clamp(17px, 1.4vw, 21px); }
+  }
+  /* On a computer the four steps hold still while the light runs through them. */
+  @media (min-width: 821px) and (prefers-reduced-motion: no-preference) {
+    :global(.js) .steps { height: 240vh; }
+    :global(.js) .stage { position: sticky; top: min(0px, calc(100vh - var(--tall, 0px))); }
+  }
+</style>

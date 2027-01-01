@@ -3,19 +3,19 @@ export const EMAIL = 'insightandevidence@gmail.com';
 /**
  * Every address the site links to, in one place.
  *
- * Only the home page exists in this repo so far, so the other pages point at the
- * current website. When a page is built here, change its line to the local path
- * (for example '/solutions') and every menu, button and footer link follows.
+ * Pages that are not built here yet point at the current website. When a page is
+ * built, change its line to the local path, as Solutions does, and every menu,
+ * button and footer link follows.
  */
 const CURRENT_SITE = 'https://insightandevidence.com';
 
 export const LINKS = {
-  solutions: `${CURRENT_SITE}/solutions`,
-  whoWeServe: `${CURRENT_SITE}/who-we-serve`,
+  solutions: '/solutions',
+  whoWeServe: '/solutions#who',
   whyNow: `${CURRENT_SITE}/why-now`,
   insights: `${CURRENT_SITE}/insights`,
   about: `${CURRENT_SITE}/about`,
-  partner: `${CURRENT_SITE}/partner`,
+  partner: '/solutions#partner',
   contact: `${CURRENT_SITE}/contact`,
   privacy: `${CURRENT_SITE}/privacy`,
 } as const;

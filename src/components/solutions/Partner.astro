@@ -1,0 +1,43 @@
+---
+import { LINKS } from '../../data/site';
+const partners = [
+  { who: 'Research institutions', text: 'Work with us on studies that build local research skills.', link: 'Suggest a study' },
+  { who: 'Clinicians and researchers', text: 'Bring what you know from practice.', link: 'Share what you know' },
+  { who: 'Data and technology organisations', text: 'Help make responsible health evidence possible.', link: 'Talk about your data' },
+];
+---
+
+<section class="partner on-white" id="partner">
+  <div>
+    <h2>Help build better evidence in Africa</h2>
+    <p>We are looking for a small group of early partners in Ghana, and we are building across Africa from there.</p>
+  </div>
+  <ul>
+    {partners.map((p) => (
+      <li>
+        <div>
+          <h3>{p.who}</h3>
+          <p>{p.text}</p>
+        </div>
+        <a class="text-link tall" href={LINKS.contact}>{p.link}</a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .partner { position: relative; display: flex; flex-direction: column; gap: 32px; padding: 72px var(--edge); background: var(--mint); }
+  h2 { font-size: 40px; }
+  p { max-width: 24em; margin-top: 22px; color: var(--muted); text-wrap: pretty; }
+  li { display: flex; flex-direction: column; gap: 4px; padding: 20px 0; border-top: 1px solid var(--mint-line); }
+  li p { max-width: none; margin: 0; }
+  h3 { font-family: var(--sans); font-size: 18px; font-weight: 600; letter-spacing: 0; line-height: 1.35; }
+  a { flex: none; align-self: flex-start; text-decoration-color: currentColor; }
+  @media (min-width: 821px) {
+    .partner { flex-direction: row; gap: 72px; padding-block: 112px; }
+    .partner > div { flex: 1 1 0; min-width: 0; }
+    h2 { font-size: clamp(44px, 4.7vw, 76px); }
+    ul { flex: 1.5 1 0; min-width: 0; }
+    li { flex-direction: row; align-items: center; justify-content: space-between; gap: 32px; padding: 22px 0; }
+  }
+</style>

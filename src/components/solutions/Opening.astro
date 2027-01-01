@@ -1,0 +1,46 @@
+---
+import { LINKS } from '../../data/site';
+import Rising from './Rising.astro';
+import Sheet from './Sheet.astro';
+---
+
+<Sheet id="top" tone="navy" label="What we do" class="opening-sheet">
+  <div class="opening">
+    <h1 aria-label="Find out if you’re right before you spend."><Rising text="Find out if | you’re / right | before / | you spend." /></h1>
+    <div class="row">
+      <div>
+        <p>Bring us one decision about a healthcare market in Africa. We answer it with evidence.</p>
+        <a class="button" href={LINKS.contact}>Start a conversation</a>
+      </div>
+      <ul>
+        <li><a href="#entry">Market entry</a></li>
+        <li><a href="#launch">Drug launch</a></li>
+        <li><a href="#access">Market access</a></li>
+      </ul>
+    </div>
+  </div>
+</Sheet>
+
+<style>
+  :global(.opening-sheet) { --hold: 30vh; }
+  .opening { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 96px var(--edge) calc(30px + var(--browser-bar)); }
+  h1 { font-size: min(16.2vw, 10.4vh); letter-spacing: -0.055em; line-height: 0.95; text-wrap: initial; }
+  .row > div { max-width: 30em; }
+  p { color: var(--soft); text-wrap: pretty; }
+  .button { min-height: 60px; margin-top: 24px; padding: 0 32px; font-size: 19px; }
+  ul { display: none; }
+  @media (min-width: 821px) {
+    .opening { padding-block: 124px 40px; }
+    h1 { font-size: min(10.6vw, 16.6vh); }
+    .row { display: flex; align-items: flex-end; justify-content: space-between; gap: 64px; }
+    ul { display: flex; gap: clamp(20px, 2.8vw, 36px); white-space: nowrap; }
+    ul a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--display); font-size: clamp(20px, 1.9vw, 24px); font-weight: 500; letter-spacing: -0.02em; text-decoration: none; transition: color 0.15s ease; }
+  }
+  @media (hover: hover) {
+    ul a:hover { color: var(--turquoise); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    h1 :global(i) { animation: rise 1s calc(var(--i) * 12ms) cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  }
+  @keyframes rise { from { transform: translateY(118%); } }
+</style>
