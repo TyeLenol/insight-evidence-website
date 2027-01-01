@@ -46,6 +46,10 @@ const steps = [
     .lead { font-size: clamp(22px, 1.85vw, 36px); }
     .text { font-size: clamp(17px, 1.4vw, 21px); }
   }
+  /* A phone on its side: the steps cannot all fit, so they keep their space. */
+  @media (min-width: 821px) and (max-height: 500px) {
+    li { padding-block: 16px; }
+  }
   /* On a computer the four steps hold still while the light runs through them. */
   @media (min-width: 821px) and (prefers-reduced-motion: no-preference) {
     :global(.js) .steps { height: 240vh; }

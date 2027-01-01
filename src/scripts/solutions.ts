@@ -38,7 +38,7 @@ function sheets(page: HTMLElement): Scene[] {
   };
   list.forEach((sheet) => sheet.addEventListener('focusin', (e) => {
     const el = e.target as Element;
-    if (!covered(sheet, el)) return;
+    if (!el.matches(':focus-visible') || !covered(sheet, el)) return;
     const top = goTo(sheet);
     const below = el.getBoundingClientRect().bottom - innerHeight + 24;
     if (below > 0) scrollTo({ top: top + below, behavior: 'instant' });
@@ -172,10 +172,17 @@ function brief(page: HTMLElement): Scene[] {
 /** The last sheet lifts, and the closing question moves down into place from under it. */
 function lastSheet(page: HTMLElement): Scene[] {
   const last = need(page, '[data-last]');
-  const waiting = Array.from(last.nextElementSibling?.children ?? []).filter((el) => !el.matches('.clearing')) as HTMLElement[];
+  const question = last.nextElementSibling!;
+  const waiting = Array.from(question.children).filter((el) => !el.matches('.clearing')) as HTMLElement[];
+  const LIFTED = 0.45;
+  // The keyboard can reach the closing question while it is still under the sheet, so lift the sheet first.
+  question.addEventListener('focusin', (e) => {
+    const left = last.getBoundingClientRect().bottom - innerHeight * LIFTED;
+    if ((e.target as Element).matches(':focus-visible') && left > 0) scrollBy({ top: left, behavior: 'instant' });
+  });
   return [{
     el: last,
-    at: (box, screen) => between(-box.bottom / screen, -1.02, -0.45),
+    at: (box, screen) => between(-box.bottom / screen, -1.02, -LIFTED),
     draw: (k) => waiting.forEach((el) => { el.style.transform = k === 1 ? 'none' : `translateY(${(k - 1) * 170}px)`; }),
   }];
 }

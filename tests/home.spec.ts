@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { menuProblems, problems } from './checks';
+import { failOnErrors, menuProblems, problems } from './checks';
 
 const scrollTo = (page: Page, section: string, part: number) =>
   page.evaluate(([s, p]) => {
@@ -13,7 +13,7 @@ const shown = (what: Locator, timeout = 5_000) => expect(what).toHaveCSS('opacit
 const faded = (what: Locator, timeout = 5_000) => expect(what).toHaveCSS('opacity', '0', { timeout });
 
 test.beforeEach(({ page }) => {
-  page.on('pageerror', (e) => { throw e; });
+  failOnErrors(page);
 });
 
 test('the budget story plays to the green answer as you scroll', async ({ page }) => {
@@ -63,7 +63,7 @@ test('the dots end as a sample brief that says it is not client work', async ({ 
 });
 
 test('on a phone, the sample brief never covers the words', async ({ page }, info) => {
-  test.skip(info.project.name !== 'phone');
+  test.skip(!info.project.name.includes('phone'));
   for (const height of [844, 664, 640]) {
     await page.setViewportSize({ width: height === 640 ? 360 : 390, height });
     await page.goto('/');
@@ -97,7 +97,7 @@ test('questions open one at a time, with the keyboard too', async ({ page }) => 
 });
 
 test('the Menu button changes colour under the mouse, on every background', async ({ page }, info) => {
-  test.skip(info.project.name === 'phone', 'phones have no mouse');
+  test.skip(info.project.name.includes('phone'), 'phones have no mouse');
   await page.goto('/');
   const menu = page.locator('[data-open-menu]');
   for (const [section, color] of [['[data-ghana]', 'rgb(42, 208, 200)'], ['#what-changes', 'rgb(10, 119, 116)']] as const) {

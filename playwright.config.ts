@@ -1,5 +1,7 @@
 import { defineConfig } from '@playwright/test';
 
+const computer = { width: 1280, height: 800 }, phone = { width: 390, height: 844 };
+
 export default defineConfig({
   testDir: 'tests',
   fullyParallel: true,
@@ -12,7 +14,10 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
   },
   projects: [
-    { name: 'computer', use: { viewport: { width: 1280, height: 800 } } },
-    { name: 'phone', use: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true } },
+    { name: 'computer', use: { viewport: computer } },
+    { name: 'phone', use: { viewport: phone, hasTouch: true, isMobile: true } },
+    { name: 'firefox', use: { browserName: 'firefox', viewport: computer } },
+    { name: 'safari', timeout: 90_000, use: { browserName: 'webkit', viewport: computer } },
+    { name: 'safari phone', timeout: 90_000, use: { browserName: 'webkit', viewport: phone, hasTouch: true, isMobile: true } },
   ],
 });
