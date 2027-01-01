@@ -130,8 +130,7 @@ test('questions open one at a time, with the keyboard too', async ({ page }) => 
   await expect(page.getByText('It depends on the size of the question.')).toBeHidden();
 });
 
-test('the phone menu opens, keeps the keyboard inside and closes', async ({ page }, info) => {
-  test.skip(info.project.name !== 'phone');
+test('the menu opens, keeps the keyboard inside and closes', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Menu' }).click();
   const menu = page.getByRole('dialog', { name: 'Menu' });

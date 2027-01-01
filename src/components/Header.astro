@@ -1,5 +1,5 @@
 ---
-import { LINKS, MAIN_MENU } from '../data/site';
+import { LINKS } from '../data/site';
 import Menu from './Menu.astro';
 import Plus from './Plus.astro';
 ---
@@ -10,12 +10,11 @@ import Plus from './Plus.astro';
       <img class="logo" src="/favicon.svg" alt="" width="46" height="46" />
       <b>Insight &amp; Evidence</b>
     </a>
-    <nav class="wide" aria-label="Main">
-      {MAIN_MENU.map((l) => <a href={l.href}>{l.label}</a>)}
+    <nav class="actions" aria-label="Main">
       <a class="button outline" href={LINKS.contact}>Start a conversation</a>
+      <!-- Without JavaScript this goes to the links in the footer. With it, it opens the menu below. -->
+      <a class="open" href="#footer" data-open-menu>Menu <Plus /></a>
     </nav>
-    <!-- Without JavaScript this goes to the links in the footer. With it, it opens the menu below. -->
-    <a class="open" href="#footer" data-open-menu>Menu <Plus /></a>
   </div>
 </header>
 
@@ -49,7 +48,9 @@ import Plus from './Plus.astro';
     line-height: 1.2;
     text-decoration: none;
   }
-  .wide { display: none; }
+  .actions { display: flex; align-items: center; gap: 20px; }
+  /* On a phone the button is inside the menu instead. */
+  .button.outline { display: none; }
   /* Phones have little height to spare, so the bar gets smaller once you scroll. */
   @media (max-width: 1239px) {
     [data-scrolled] .bar { padding-block: 6px; }
@@ -66,15 +67,15 @@ import Plus from './Plus.astro';
     text-decoration: none;
   }
 
+  @media (min-width: 821px) {
+    .button.outline { display: inline-flex; min-height: 44px; padding: 0 17px; font-size: 16px; color: inherit; background: none; border: 1.5px solid currentColor; }
+  }
   @media (min-width: 1240px) {
     .bar { padding-block: 24px; }
     [data-scrolled] .bar { padding-block: 12px; }
     .brand { font-size: 23px; gap: 14px; }
     .logo { width: 48px; height: 48px; padding: 4px; border-radius: 12px; }
-    .open { display: none; }
-    .wide { display: flex; gap: clamp(20px, 2vw, 32px); align-items: center; }
-    .wide a:not(.button) { padding: 12px 0; font-size: 17px; font-weight: 500; text-decoration: none; }
-    .outline { min-height: 44px; padding: 0 17px; font-size: 16px; color: inherit; background: none; border: 1.5px solid currentColor; }
+    .open { font-size: 18px; }
   }
   @media (hover: hover) {
     .outline:hover { background: var(--white); border-color: var(--white); color: var(--navy); }
@@ -106,24 +107,9 @@ import Plus from './Plus.astro';
     background: linear-gradient(rgb(var(--patch)) 58%, rgb(var(--patch) / 0.86) 68%, rgb(var(--patch) / 0.5) 82%, rgb(var(--patch) / 0.16) 93%, rgb(var(--patch) / 0));
   }
 
-  /* Hovering a link in the bar draws a line under it. */
-  .header { --accent: var(--turquoise); --ink: var(--white); }
-  .header[data-text='navy'] { --accent: var(--turquoise-dark); --ink: var(--navy); }
+  .header { --ink: var(--white); }
+  .header[data-text='navy'] { --ink: var(--navy); }
   .open :global(svg) { color: var(--ink); }
-  @media (min-width: 1240px) {
-    .wide a:not(.button) { position: relative; }
-    .wide a:not(.button)::after {
-      content: '';
-      position: absolute;
-      inset: auto 0 7px;
-      height: 2px;
-      background: var(--accent);
-      transform: scaleX(0);
-      transform-origin: 100% 0;
-      transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-    .wide a:is(:hover, :focus-visible)::after { transform: none; transform-origin: 0 0; }
-  }
   @media (hover: hover) {
     .open:hover :global(svg) { rotate: 90deg; }
   }
