@@ -32,7 +32,6 @@ export function tellBar(section: HTMLElement, color: RGB) {
 
 export function startBar(header: HTMLElement) {
   const bar = header.querySelector<HTMLElement>('.bar')!;
-  const button = header.querySelector<HTMLElement>('.outline')!;
   const sections = Array.from(document.querySelectorAll<HTMLElement>('main > section, body > footer'));
 
   // A soft patch of the section's own colour under the menu. Words and dots fade into it before
@@ -67,7 +66,6 @@ export function startBar(header: HTMLElement) {
       header.style.setProperty('--above', `var(--${ink(first)})`);
       header.style.setProperty('--below', `var(--${ink(last)})`);
       header.style.setProperty('--meet', `${y}px`);
-      header.style.setProperty('--button-top', `${button.offsetTop - bar.offsetTop}px`);
     }
     for (const i of new Set([first, last])) {
       const patch = patches[i]!, box = boxes[i]!;
