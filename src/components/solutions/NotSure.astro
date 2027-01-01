@@ -1,0 +1,39 @@
+---
+import { LINKS } from '../../data/site';
+const starts = [
+  { title: 'Your open questions', text: 'We sort what is already known from what is not, and show which questions are worth paying to answer next.', link: 'Rank my questions' },
+  { title: 'The plan you already have', text: 'A launch plan, an access case or an investment rests on assumptions about people and markets. We show which ones to check first.', link: 'Talk about your plan' },
+];
+---
+
+<section class="unsure on-navy" id="unsure">
+  <h2>Not sure which one is yours? Start here.</h2>
+  <ul>
+    {starts.map((s) => (
+      <li>
+        <span class="line" data-line aria-hidden="true"></span>
+        <h3>{s.title}</h3>
+        <p>{s.text}</p>
+        <a class="text-link tall" href={LINKS.contact}>{s.link}</a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .unsure { position: relative; z-index: 2; padding: 84px var(--edge) 28px; background: var(--navy); color: var(--white); }
+  h2 { max-width: 11em; font-size: 40px; letter-spacing: -0.05em; }
+  ul { display: flex; flex-direction: column; gap: 36px; margin-top: 36px; }
+  li { position: relative; flex: 1 1 0; min-width: 0; padding-top: 20px; }
+  .line { position: absolute; inset: 0 0 auto; height: 2px; background: var(--turquoise); transform-origin: 0 50%; }
+  h3 { font-size: 29px; letter-spacing: -0.03em; line-height: 1.1; }
+  p { max-width: 30em; margin-top: 12px; color: var(--soft); text-wrap: pretty; }
+  a { margin-top: 6px; }
+  @media (min-width: 821px) {
+    .unsure { padding-block: 150px 90px; }
+    h2 { font-size: clamp(48px, 5.5vw, 92px); }
+    ul { flex-direction: row; gap: 64px; margin-top: 72px; }
+    li { padding-top: 28px; }
+    h3 { font-size: clamp(30px, 2.7vw, 48px); }
+  }
+</style>

@@ -1,0 +1,28 @@
+---
+/**
+ * A full-screen sheet of colour. It stays put while the next one slides over it.
+ * A sheet taller than the screen scrolls to its end first: --tall is its height, set by solutions.ts.
+ */
+interface Props { id: string; tone: 'navy' | 'white' | 'turquoise' | 'mint'; label: string; class?: string }
+const { id, tone, label, class: extra } = Astro.props;
+---
+
+<section class:list={['sheet', `on-${tone === 'mint' ? 'white' : tone}`, extra]} id={id} aria-label={label} data-sheet data-fit>
+  <div class={`face ${tone}`} data-face>
+    <slot />
+    <div class="shade" data-shade aria-hidden="true"></div>
+  </div>
+</section>
+
+<style>
+  .sheet { position: relative; }
+  .face { position: relative; display: flex; flex-direction: column; min-height: 100vh; min-height: 100lvh; overflow: clip; transform-origin: 50% 0; }
+  .navy { background: var(--navy); color: var(--white); }
+  .white { background: var(--white); color: var(--navy); }
+  .turquoise { background: var(--turquoise); color: var(--navy); }
+  .mint { background: var(--mint); color: var(--navy); }
+  .shade { position: absolute; z-index: 1; inset: 0; background: var(--navy-deep); opacity: 0; pointer-events: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .sheet { position: sticky; top: min(0px, calc(100vh - var(--tall, 0px))); top: min(0px, calc(100lvh - var(--tall, 0px))); margin-bottom: var(--hold, 45vh); }
+  }
+</style>

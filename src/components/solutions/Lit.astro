@@ -1,0 +1,20 @@
+---
+/**
+ * Words the light runs through as you scroll. Two copies slide against each other, so the browser only
+ * moves them and never has to paint the words again. Without JavaScript the words are simply lit.
+ */
+interface Props { text: string }
+const { text } = Astro.props;
+---
+
+<span class="lit">{text}<span class="light" data-light aria-hidden="true"><span>{text}</span></span></span>
+
+<style>
+  .lit { position: relative; display: block; }
+  .light { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .lit { color: #7488b8; }
+    :global(.js) .light { position: absolute; inset: -0.1em 0 -0.22em -0.06em; display: block; overflow: hidden; color: var(--lit); will-change: transform; transform: translateX(-100%); }
+    .light span { position: absolute; left: 0.06em; right: 0; top: 0.1em; will-change: transform; }
+  }
+</style>

@@ -1,0 +1,23 @@
+---
+/**
+ * Big words whose letters can rise from behind a hard edge. Put it inside a heading or paragraph that
+ * has the same words as its aria-label, so a screen reader gets words and not letters.
+ * In the text, / starts a new line on a computer and | starts one on a phone.
+ */
+interface Props { text: string }
+let n = 0;
+const parts = Astro.props.text.split(/\s+/).map((part) =>
+  part === '/' || part === '|' ? { br: part } : { letters: [...part].map((c) => ({ c, i: n++ })) });
+---
+
+<span aria-hidden="true">{parts.map((p) => p.br
+  ? <br class={p.br === '/' ? 'on-computer' : 'on-phone'} />
+  : <><span class="word" data-word>{p.letters!.map(({ c, i }) => <i style={`--i:${i}`}>{c}</i>)}</span>{' '}</>)}</span>
+
+<style>
+  /* The room around each word is for the parts of letters that hang over its box. */
+  .word { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.04em 0.06em 0.2em 0; margin: -0.04em -0.06em -0.2em 0; white-space: nowrap; }
+  i { display: inline-block; font-style: normal; }
+  @media (min-width: 821px) { .on-phone { display: none; } }
+  @media (max-width: 820px) { .on-computer { display: none; } }
+</style>

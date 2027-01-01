@@ -10,6 +10,8 @@
   --soft: #b9c7e4; /* quiet text on navy */
   --muted: #3a4a6b; /* quiet text on white */
   --mint: #e4f7f5;
+  --line: #c9d3e8; /* thin lines on white */
+  --mint-line: #a9d9d6; /* thin lines on mint */
   --red-text: #ff5a67;
 
   --display: 'Funnel Display Variable', system-ui, sans-serif;

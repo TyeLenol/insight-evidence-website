@@ -20,6 +20,8 @@ const editor = {
 
 export default defineConfig({
   site: 'https://insightandevidence.com',
+  // Two pages of the old website are now sections of Solutions.
+  redirects: { '/who-we-serve': '/solutions#who', '/partner': '/solutions#partner' },
   integrations: [sitemap(), editor],
   devToolbar: { enabled: false },
 });

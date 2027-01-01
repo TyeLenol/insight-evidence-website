@@ -2,7 +2,7 @@
 
 The public website for Insight & Evidence. It is a static site: [Astro](https://astro.build) builds plain HTML pages, and [Anime.js](https://animejs.com) times the animations.
 
-Only the home page is here so far. Links to the other pages go to the current website until those pages are built.
+The home page and the Solutions page are here so far. Links to the other pages go to the current website until those pages are built. The old addresses `/who-we-serve` and `/partner` lead to their sections of Solutions.
 
 ## Run it
 
@@ -24,15 +24,18 @@ The first time you run the tests, install the browser with `pnpm exec playwright
 | --- | --- |
 | Where a menu, button or footer link goes | `src/data/site.ts` |
 | Team names, roles and LinkedIn addresses | `src/data/team.ts` |
-| The words in a section | `src/components/home/` |
+| The words in a section | `src/components/home/`, `src/components/solutions/` |
 | Colours, fonts and button styles | `src/styles/global.css` |
 | How an animation is drawn | `src/scripts/` |
+| What moves as you scroll Solutions | `src/scripts/solutions.ts` |
 | How the menu words pick their colours | `src/scripts/bar.ts` |
 | The full-screen menu | `src/components/Menu.astro` |
 
 ## Change the animations
 
-`pnpm dev` opens the Anime.js editor on top of the page. There are four timelines, one for each moving section:
+The Solutions page has no timelines: everything on it follows the scroll, in `src/scripts/solutions.ts`.
+
+On the home page, `pnpm dev` opens the Anime.js editor on top of the page. There are four timelines, one for each moving section:
 
 - **Money story**: the budget drains, then the screen turns green. The scroll position decides when each part may start, and the timeline decides how long it takes.
 - **Magnifying glass**: 0 to 1000 is the whole scroll through that section.

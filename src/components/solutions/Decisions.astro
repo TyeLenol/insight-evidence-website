@@ -1,0 +1,88 @@
+---
+import { LINKS } from '../../data/site';
+import Rising from './Rising.astro';
+import Sheet from './Sheet.astro';
+const decisions = [
+  {
+    id: 'entry', name: 'Market entry', tone: 'turquoise', size: 15.6,
+    question: 'Is this market ready for you?',
+    look: 'Patient need, how care is delivered, ability to pay and what stands in the way.',
+    receive: 'A brief with the case for and against entering now.',
+    helps: 'Whether to enter now, wait or look at another market.',
+    figure: '27%', fact: 'of Ghana’s health spending is paid by households, out of their own pockets.', source: 'Ghana Ministry of Health, 2023 accounts',
+    talk: 'Talk about your market',
+  },
+  {
+    id: 'launch', name: 'Drug launch', tone: 'navy', size: 16.3,
+    question: 'What happens to patients after the clinical trial?',
+    look: 'Diagnosis, referral, treatment and follow-up in local care.',
+    receive: 'A map of the patient’s path that marks where people are lost.',
+    helps: 'Where patients need support, and what to fix before launch.',
+    figure: '18.5%', fact: 'of people with confirmed breast cancer finished the treatment advised, in a study at one large hospital in Ghana.', source: 'JCO Global Oncology, 2025 (45 of 243 people)',
+    talk: 'Talk about your launch',
+  },
+  {
+    id: 'access', name: 'Market access', tone: 'mint', size: 14,
+    question: 'Who decides if patients can get it, and what would convince them?',
+    look: 'What clinicians, hospitals, regulators and payers think and need.',
+    receive: 'A map of who decides and what each one needs to see.',
+    helps: 'Who to speak to first, and what evidence to bring.',
+    figure: '57%', fact: 'of US drug launches that fell short named market access as a reason.', source: 'ISPOR, 2024 (91 launches reviewed)',
+    talk: 'Talk about access',
+  },
+] as const;
+---
+
+{decisions.map((d) => (
+  <Sheet id={d.id} tone={d.tone} label={d.name} class="decision-sheet">
+    <div class={`decision ${d.tone}`}>
+      <div class="top">
+        <div class="question">
+          <h2>{d.question}</h2>
+          <p class="fact"><strong>{d.figure}</strong><span>{d.fact} <span class="source">{d.source}</span></span></p>
+        </div>
+        <div class="details">
+          <p><strong>We look into</strong> {d.look}</p>
+          <p><strong>You receive</strong> {d.receive}</p>
+          <p><strong>It helps you decide</strong> {d.helps}</p>
+          <a class="text-link tall" href={LINKS.contact}>{d.talk}</a>
+        </div>
+      </div>
+      <p class="giant" role="img" aria-label={d.name} style={`--size:${d.size}vw`} data-rise><Rising text={d.name.replace(' ', ' | ')} /></p>
+    </div>
+  </Sheet>
+))}
+
+<style>
+  :global(.decision-sheet:last-child) { --hold: 0px; }
+  .decision { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: 92px var(--edge) calc(20px + var(--browser-bar)); }
+  .navy { --hot: var(--turquoise); --quiet: var(--soft); }
+  .turquoise { --hot: var(--navy); --quiet: var(--navy); }
+  .mint { --hot: var(--turquoise-dark); --quiet: var(--muted); }
+  .top, .question { display: flex; flex-direction: column; gap: 16px; }
+  h2 { font-size: 29px; line-height: 1.02; }
+  .fact { display: flex; gap: 16px; font-size: 16px; line-height: 1.4; text-wrap: pretty; }
+  .fact strong { flex: none; font-family: var(--display); font-size: 46px; font-weight: 500; letter-spacing: -0.05em; line-height: 0.95; white-space: nowrap; color: var(--hot); }
+  .source { display: block; color: var(--quiet); }
+  .details p { font-size: 17px; line-height: 1.45; text-wrap: pretty; }
+  .details p + p { margin-top: 12px; }
+  .details strong { display: block; font-weight: 600; }
+  .details a { margin-top: 4px; text-decoration-color: currentColor; }
+  .giant { font-family: var(--display); font-weight: 500; font-size: min(25vw, 12vh); letter-spacing: -0.055em; line-height: 0.84; }
+  @media (hover: hover) {
+    .turquoise a:hover { text-decoration-thickness: 4px; }
+  }
+  @media (min-width: 821px) {
+    .decision { gap: 14px; padding-block: min(124px, 15.5vh) min(40px, 3.6vh); }
+    .top { flex-direction: row; gap: clamp(40px, 5.6vw, 72px); }
+    .question { flex: 1.5 1 0; min-width: 0; justify-content: space-between; gap: 28px; }
+    .details { flex: 1 1 0; min-width: 0; }
+    h2 { font-size: min(clamp(40px, 4.5vw, 84px), 9vh); }
+    .fact { align-items: center; gap: 26px; max-width: 46vw; font-size: clamp(17px, 1.35vw, 23px); }
+    .fact strong { font-size: min(clamp(60px, 6vw, 112px), 12vh); }
+    .details p { font-size: inherit; line-height: 1.5; }
+    .details p + p { margin-top: min(16px, 1.9vh); }
+    .details a { margin-top: 8px; }
+    .giant { margin-left: -0.06em; font-size: min(var(--size), 24vh); letter-spacing: -0.05em; line-height: 0.9; }
+  }
+</style>

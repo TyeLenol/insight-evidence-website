@@ -36,22 +36,24 @@ export function tellBar(section: HTMLElement, color: RGB) {
 
 export function startBar(header: HTMLElement) {
   const bar = header.querySelector<HTMLElement>('.bar')!;
-  const sections = Array.from(document.querySelectorAll<HTMLElement>('main > section, body > footer'));
+  const sections = Array.from(document.querySelectorAll<HTMLElement>('main section, body > footer'));
 
   // A soft patch of the section's own colour under the menu. Words and dots fade into it before
   // they reach the menu, and it leaves with its section, so there is no bar to see.
   const patches = sections.map((s) => {
-    if (!colors.has(s)) colors.set(s, (getComputedStyle(s).backgroundColor.match(/[\d.]+/g) ?? NAVY).slice(0, 3).map(Number) as RGB);
+    // A sheet that shrinks has its colour on the part that shrinks.
+    const face = s.querySelector<HTMLElement>('[data-face]') ?? s;
+    if (!colors.has(s)) colors.set(s, (getComputedStyle(face).backgroundColor.match(/[\d.]+/g) ?? NAVY).slice(0, 3).map(Number) as RGB);
     const cover = document.createElement('div');
     cover.className = 'clearing';
     cover.setAttribute('aria-hidden', 'true');
     const patch = cover.appendChild(document.createElement('div'));
-    if (getComputedStyle(s).position === 'static') s.style.position = 'relative';
-    s.append(cover);
+    if (getComputedStyle(face).position === 'static') face.style.position = 'relative';
+    face.append(cover);
     return patch;
   });
 
-  let waiting = false;
+  let waiting = false, under: number[] = [];
   const update = () => {
     waiting = false;
     const boxes = sections.map((s) => s.getBoundingClientRect());
@@ -72,7 +74,10 @@ export function startBar(header: HTMLElement) {
       header.style.setProperty('--below', `var(--${ink(last)})`);
       header.style.setProperty('--meet', `${y}px`);
     }
-    for (const i of new Set([first, last])) {
+    // A patch is only there while its section is under the menu.
+    for (const i of under) if (i !== first && i !== last) patches[i]!.style.visibility = 'hidden';
+    under = [first, last];
+    for (const i of new Set(under)) {
       const patch = patches[i]!, box = boxes[i]!;
       patch.style.setProperty('--patch', colors.get(sections[i]!)!.join(' '));
       patch.style.height = `${Math.round(height * CLEARING)}px`;

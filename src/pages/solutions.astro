@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import Opening from '../components/solutions/Opening.astro';
+import Forecast from '../components/solutions/Forecast.astro';
+import Decisions from '../components/solutions/Decisions.astro';
+import NotSure from '../components/solutions/NotSure.astro';
+import Steps from '../components/solutions/Steps.astro';
+import Brief from '../components/solutions/Brief.astro';
+import Trust from '../components/solutions/Trust.astro';
+import WhoWeServe from '../components/solutions/WhoWeServe.astro';
+import Partner from '../components/solutions/Partner.astro';
+---
+
+<Base
+  title="Market entry, drug launch and market access | Insight & Evidence"
+  description="Find out if you’re right before you spend. Bring us one decision about a healthcare market in Africa, and we answer it with evidence you can explain to anyone."
+>
+  <div class="sheets" data-sheets>
+    <Opening />
+    <Forecast />
+    <Decisions />
+  </div>
+  <NotSure />
+  <Steps />
+  <Brief />
+  <Trust />
+  <div class="last" data-last>
+    <WhoWeServe />
+    <Partner />
+  </div>
+</Base>
+
+<style>
+  /* Sections here start with their own space, so a link lands on their top edge. */
+  :global(.js .sheets > section, .js .last > section) { scroll-margin-top: -90px; }
+  .sheets { position: relative; background: var(--navy-deep); }
+  .last { position: relative; z-index: 2; border-radius: 0 0 24px 24px; overflow: clip; }
+  /* The last sheet lifts, and the closing question is already waiting under it. */
+  .last + :global(.ask) { position: relative; z-index: 1; margin-top: -40px; padding-top: 96px; }
+  @media (min-width: 821px) {
+    .last { border-radius: 0 0 40px 40px; }
+    .last + :global(.ask) { padding-top: 112px; }
+  }
+</style>
+
+<script>
+  import { startSolutions } from '../scripts/solutions';
+  startSolutions(document.querySelector<HTMLElement>('main')!);
+</script>
