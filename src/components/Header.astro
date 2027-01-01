@@ -83,9 +83,14 @@ import Plus from './Plus.astro';
 
   .header { --ink: var(--white); }
   .header[data-text='navy'] { --ink: var(--navy); }
-  .open :global(svg) { color: var(--ink); }
+  .open { transition: color 0.15s ease; }
+  .open :global(svg) { color: var(--ink); transition: rotate 0.32s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.15s ease; }
   @media (hover: hover) {
     .open:hover :global(svg) { rotate: 90deg; }
+    /* The same hover colours as every other link. On green neither can be read, so the word is underlined. */
+    .header:not([data-hover='turquoise-dark'], [data-hover='none']) .open:hover { --ink: var(--turquoise); color: var(--ink); }
+    [data-hover='turquoise-dark'] .open:hover { --ink: var(--turquoise-dark); color: var(--ink); }
+    [data-hover='none'] .open:hover { text-decoration: underline; text-decoration-color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 7px; }
   }
 </style>
 

@@ -18,6 +18,10 @@ const contrast = (a: RGB, b: RGB) => {
   const [low, high] = [luminance(a), luminance(b)].sort((x, y) => x - y) as [number, number];
   return (high + 0.05) / (low + 0.05);
 };
+/** The hover colour links use everywhere else, if the Menu button can be read in it here. */
+const TURQUOISE: RGB = [42, 208, 200], TURQUOISE_DARK: RGB = [10, 119, 116];
+const hoverOn = (color: RGB) =>
+  contrast(color, TURQUOISE) >= 4.5 ? 'turquoise' : contrast(color, TURQUOISE_DARK) >= 4.5 ? 'turquoise-dark' : 'none';
 const inkOn = (color: RGB) => (contrast(color, WHITE) >= contrast(color, NAVY) ? 'white' : 'navy');
 
 const colors = new Map<HTMLElement, RGB>();
@@ -57,6 +61,7 @@ export function startBar(header: HTMLElement) {
     const ink = (i: number) => inkOn(colors.get(sections[i]!)!);
 
     header.dataset.text = ink(middle);
+    header.dataset.hover = hoverOn(colors.get(sections[middle]!)!);
     header.toggleAttribute('data-scrolled', scrollY > 40);
     // Two sections meet under the menu: each letter changes colour exactly where they meet.
     const split = first !== last && ink(first) !== ink(last);
