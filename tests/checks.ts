@@ -1,6 +1,10 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 
+/** Safari reports it as an error when a resize is handled one frame later. Nothing is broken, so it does not count. */
+export const failOnErrors = (page: Page) =>
+  page.on('pageerror', (e) => { if (!e.message.includes('ResizeObserver loop')) throw e; });
+
 export const problems = async (page: Page) =>
   (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze())
     .violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`);

@@ -69,11 +69,15 @@ const decisions = [
   .details strong { display: block; font-weight: 600; }
   .details a { margin-top: 4px; text-decoration-color: currentColor; }
   .giant { font-family: var(--display); font-weight: 500; font-size: min(25vw, 12vh); letter-spacing: -0.055em; line-height: 0.84; }
+  /* On narrow phones the figure goes above its sentence. */
+  @media (max-width: 379px) {
+    .fact { flex-direction: column; gap: 8px; }
+  }
   @media (hover: hover) {
     .turquoise a:hover { text-decoration-thickness: 4px; }
   }
   @media (min-width: 821px) {
-    .decision { gap: 14px; padding-block: min(124px, 15.5vh) min(40px, 3.6vh); }
+    .decision { gap: 14px; padding-block: clamp(84px, 15.5vh, 124px) min(40px, 3.6vh); }
     .top { flex-direction: row; gap: clamp(40px, 5.6vw, 72px); }
     .question { flex: 1.5 1 0; min-width: 0; justify-content: space-between; gap: 28px; }
     .details { flex: 1 1 0; min-width: 0; }

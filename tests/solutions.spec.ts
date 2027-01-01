@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { menuProblems, problems } from './checks';
+import { failOnErrors, menuProblems, problems } from './checks';
 
 /** Puts a section at the top of the screen, then goes on by some screens. Sheets hold still, so their place is added up. */
 const goTo = (page: Page, id: string, screens = 0) =>
@@ -24,7 +24,7 @@ const onTop = (what: Locator) =>
 const topOf = (page: Page, id: string) => page.evaluate((s) => Math.round(document.getElementById(s)!.getBoundingClientRect().top) || 0, id);
 
 test.beforeEach(({ page }) => {
-  page.on('pageerror', (e) => { throw e; });
+  failOnErrors(page);
 });
 
 test('the menu stays on screen and readable over every sheet', async ({ page }) => {
@@ -87,8 +87,22 @@ test('the keyboard can go back to a link on a covered sheet', async ({ page }) =
   }
 });
 
+test('the keyboard can reach the closing question while it is under the last sheet', async ({ page, browserName }) => {
+  await page.goto('/solutions');
+  const last = page.getByRole('link', { name: 'Talk about your data' });
+  await last.focus();
+  // The sheet ends just above the bottom of the screen, so the next link is on screen but underneath it.
+  await page.evaluate(() => scrollBy({ top: document.querySelector('[data-last]')!.getBoundingClientRect().bottom - innerHeight + 30, behavior: 'instant' }));
+  await page.waitForTimeout(300);
+  const next = page.locator('.ask').getByRole('link', { name: 'Start a conversation' });
+  await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab'); // Safari's key for links
+  await expect(next).toBeFocused();
+  await onTop(next);
+  await expect(next).toBeInViewport({ ratio: 1 });
+});
+
 test('the three decisions at the top lead to their sheets', async ({ page }, info) => {
-  test.skip(info.project.name === 'phone', 'the phone goes straight to the sheets');
+  test.skip(info.project.name.includes('phone'), 'the phone goes straight to the sheets');
   await page.goto('/solutions');
   await page.getByRole('link', { name: 'Market access' }).click();
   await onTop(page.getByRole('heading', { name: 'Who decides if patients can get it' }));

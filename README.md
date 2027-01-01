@@ -13,10 +13,10 @@ pnpm install
 pnpm dev      # the site with the Anime.js editor, at http://localhost:4321
 pnpm build    # the finished site, in dist/
 pnpm check    # type check
-pnpm test     # builds the site, then tests it at computer and phone sizes
+pnpm test     # builds the site, then tests it in Chrome, Firefox and Safari's engine
 ```
 
-The first time you run the tests, install the browser with `pnpm exec playwright install chromium`.
+The first time you run the tests, install the browsers with `pnpm exec playwright install --with-deps chromium firefox webkit`. For a quick run in Chrome only, use `pnpm test --project computer --project phone`.
 
 ## Where things are
 
